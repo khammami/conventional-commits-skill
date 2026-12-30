@@ -84,9 +84,10 @@ The specification is final; what ages is the description of the tools.
 - 26 unit tests pass on Linux with Python 3.13 and 3.8, including the commit hook in a real git repository.
 - On 853 generated messages, `--conventional` differs from commitlint 21.3.0 only where it is stricter: it refuses `feat(): x` and a body with no blank line before it, as the specification does, while commitlint accepts the first and only warns about the second.
 - The table of tool differences matches semantic-release's commit analyzer 14.0.0 and release-please 17.13.1. The rule for when git still reads trailers matches git 2.43 on 1,132 paragraphs.
-- The marketplace passes `claude plugin validate` and installs from a local copy in Claude Code 2.1.358.
+- The marketplace passes `claude plugin validate`, and the plugin installs from GitHub in Claude Code 2.1.358 with both methods above (run as `claude plugin` commands).
+- Added to a claude.ai account, the skill loads and its scripts run.
 - The copies of the specification are identical to its source at the commit named in [MIRROR-README.md](conventional-commits/references/spec/MIRROR-README.md).
-- Not tested: upload to claude.ai, installing from GitHub, Windows and macOS, the CI workflow on GitHub Actions, and how often Claude picks the skill up without being asked.
+- Not tested: uploading the zip from the Plugins page, Windows and macOS, the CI workflow on GitHub Actions, and how often Claude picks the skill up without being asked.
 
 ## License and credits
 
