@@ -1,0 +1,2 @@
+# The hook is a shell script: it must keep Unix line endings on Windows
+conventional-commits/assets/commit-msg text eol=lf

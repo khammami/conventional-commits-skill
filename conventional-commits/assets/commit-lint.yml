@@ -1,0 +1,27 @@
+# Copy to .github/workflows/commit-lint.yml, next to .githooks/check_commit.py.
+# Checks the pull request title (the header of a squash merge) and every commit of the pull request.
+name: commit messages
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  conventional-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Values go through env so that a title or ref is never run as shell code.
+      - name: Check the pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 .githooks/check_commit.py --conventional --title="$PR_TITLE"
+      - name: Check the commits
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 .githooks/check_commit.py --conventional --range="$BASE..$HEAD"

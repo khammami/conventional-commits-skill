@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "conventional-commits-skills",
+  "description": "A Claude skill for Conventional Commits 1.0.0 commit messages and pull request titles.",
+  "owner": {
+    "name": "Khalil Hammami",
+    "url": "https://www.khammami.tn/"
+  },
+  "plugins": [
+    {
+      "name": "conventional-commits",
+      "description": "Write, check and fix commit messages and pull request titles with Conventional Commits 1.0.0, with a commit hook, a CI check and next-version and changelog scripts.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": ["./conventional-commits"],
+      "keywords": ["conventional-commits", "git", "commit-message", "semver", "changelog", "commitlint", "semantic-release", "release-please"]
+    }
+  ]
+}

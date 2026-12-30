@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuses commit messages that do not follow Conventional Commits.
+# Install: copy this file and check_commit.py into .githooks/, then
+#   git config core.hooksPath .githooks
+# Change ARGS to suit the project, for example: --types feat,fix,docs
+ARGS="--conventional"
+
+dir=$(dirname "$0")
+for py in python3 python py; do
+  if "$py" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then
+    # ARGS is split into words on purpose
+    exec "$py" "$dir/check_commit.py" --quiet $ARGS "$1"
+  fi
+done
+# A missing Python does not block work; keep the CI check as the guarantee.
+echo "commit-msg: Python 3.8 or later not found, message not checked" >&2
+exit 0

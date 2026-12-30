@@ -1,0 +1,14 @@
+{
+  "name": "conventional-commits-skill-behaviour",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/is-ignored": "21.3.0",
+    "@commitlint/lint": "21.3.0",
+    "@commitlint/load": "21.3.0",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "release-please": "17.13.1"
+  }
+}
